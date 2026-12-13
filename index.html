@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang = "es">
+<head>
+
+	<meta charset = "UTF-8">
+	<title>Inscripción taller</title>	
+
+</head>
+<body>
+
+	<h1>Formulario de inscripción a un taller</h1>
+	
+	<form action="procesar_inscripcion.php" method="post" autocomplete="on">
+		<div>
+			<fieldset>
+				<legend>Datos personales</legend>
+				
+				<label for = "nombre">Nombre completo: </label>
+				<input type = "text" 
+					   id = "nombre" 
+					   name = "nombre" 
+					   placeholder = "Escribe tu nombre completo"
+					   size = "30"
+					   maxlength = "40"
+					   required>
+				<br>
+				<label for = "correo">Correo electrónico: </label>
+				<input type = "email" 
+					   id = "correo" 
+					   name = "correo"
+					   placeholder = "nombre@dominio.com"		   
+					   required>
+				<br>
+				<label for = "clave">Contraseña de acceso: </label>
+				<input type = "password" 
+					   id = "clave" 
+					   name = "clave"
+					   maxlength = "12" 
+					   required>
+				<br>
+				<label for = "edad">Edad: </label>
+				<input type = "number" 
+					   id = "edad" 
+					   name = "edad" 
+					   min = "16" 
+					   max = "99" 
+					   required >
+			
+			</fieldset>
+		</div>
+		
+		<div>
+			<fieldset>
+				<legend>Selección del taller</legend>
+				<label for = "taller">Taller: </label>
+				<select name = "taller" required>
+				<option value="">-- Elige una opción --</option>
+					<optgroup label = "Desarrollo web">
+						<option value = "entornoCliente" selected>Programación en entorno cliente</option>
+						<option value = "entornoServidor">Programación en entorno servidor</option>
+						<option value = "lenguajeMarcas" disabled>Lenguajes de marca</option>
+					</optgroup>
+					<optgroup label = "Sistemas y redes">
+						<option value = "servicios">Servicios en red e internet</option>
+						<option value = "sistemasOperativos">Sistemas operativos</option>
+						<option value = "basesDatos" >Bases de datos</option>
+						<option value = "introduccionNube" >Introducción a la nube</option>
+					</optgroup>
+				</select><br>
+		
+				
+				<p>Modalidad:</p>
+				<label><input type="radio" 
+							  name="modalidad" 
+							  value="presencial" 
+							  checked>Presencial
+							  </label> 
+
+				<label><input type="radio" 
+							  name="modalidad" 
+							  value="online"> En linea</label>
+
+				<label><input type="radio" 
+							  name="modalidad" 
+							  value="semipresencial">Semipresencial</label>
+				<br>
+				<p>Conocimientos previos:</p>
+						<label><input type="checkbox" 
+									  name="lenguajes[]" 
+									  value="html" 
+									  checked> HTML</label>
+						
+						<label><input type="checkbox" 
+									  name="lenguajes[]" 
+									  value="css"> CSS</label>
+						<label><input type="checkbox" 
+									  name="lenguajes[]" 
+									  value="javascript"> JavaScript</label>
+						
+						<label><input type="checkbox" 
+									  name="lenguajes[]" 
+									  value="ninguno" > Ninguno</label>
+ 
+			</fieldset>
+		</div>
+		
+		<div>
+			<fieldset>
+
+				<legend>Información adicional</legend>
+				<label for = "mensaje"> Motivación: </label><br>
+					<textarea id = "mensaje"
+							  name = "mensaje"
+							  rows = "5"
+							  cols = "40"
+							  placeholder="Explica brevemente tu interés en el taller..."
+							  maxlength = "300"></textarea>
+					
+				
+			
+				<br><br>
+				
+				<label for="archivo">Documento adjunto:</label>
+				<input type="file"
+					   id="archivo"
+					   name="archivo"
+					   accept=".pdf,.docx,.doc"
+					   multiple>
+	   
+				<br><br>
+				
+				<label for="sugerencia">Sugerencia:</label>
+				<input list="id_sugerencias"> 
+					<datalist id="id_sugerencias"> 
+					   <option value="Espero que sea barato "> </option>
+					   <option value="Seguro que aprenderé mucho">  </option>
+					</datalist> 
+
+				<br><br>
+				
+				<button type="submit">
+					<img src="https://cdn-icons-png.flaticon.com/512/3248/3248150.png" width="30">
+					Enviar inscripción
+				</button>
+				
+				<button type="reset">Restablecer formulario</button>
+
+			</fieldset>
+		</div>
+	</form>
+</body>
+</html>
